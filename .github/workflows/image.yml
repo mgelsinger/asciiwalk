@@ -1,0 +1,23 @@
+# Builds the static site into a small file-server image when a version tag is
+# pushed, using the reusable workflow from the hostit platform repo. Pushes to
+# main do not run this. The Pages demo (pages.yml) and Checks (ci.yml) are
+# separate and unchanged.
+name: Site image
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  image:
+    uses: mgelsinger/hostit/.github/workflows/static-image.yml@6dd6b3d3a8cea4903220b400dceb0886a961eaa1
+    with:
+      node-version: '22'
+      build: npm ci && npm run build
+      dir: dist
